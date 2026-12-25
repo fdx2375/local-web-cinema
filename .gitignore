@@ -1,0 +1,19 @@
+# 运行时生成
+config.json
+stream_cache/
+covers/
+封面/
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+
+# 第三方二进制（自行下载，见 README）
+tools/nssm.exe
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store

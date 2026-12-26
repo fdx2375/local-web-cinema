@@ -603,6 +603,12 @@ class Handler(http.server.BaseHTTPRequestHandler):
         if path in ("/", "/index.html"):
             with open(os.path.join(HERE, "index.html"), "rb") as f:
                 return self._send(200, f.read(), "text/html; charset=utf-8")
+        if path in ("/favicon.ico", "/favicon.png"):
+            fp = os.path.join(HERE, path.lstrip("/"))
+            if os.path.isfile(fp):
+                with open(fp, "rb") as f:
+                    return self._send(200, f.read(), "image/x-icon" if path.endswith(".ico") else "image/png")
+            return self._send(204)
         if path == "/api/list":
             roots, _ = load_config()
             data = {"root": "  ;  ".join(roots), "roots": roots, "items": list_media(roots),
